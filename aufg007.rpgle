@@ -155,14 +155,30 @@ dcl-proc IsVldAmount;
     p_String                       varchar(30) value options(*trim);
   end-pi;
 
-  Monitor;
+ Monitor;
+    If %len(p_String) = 0;
+      Return *off;
+    EndIf;
+
+    If %scan(',': p_String) > 0;
+      If %scan(',': p_String) = 1;
+        Return *off;
+      EndIf;
+
+      If %scan(',': p_String) = %len(p_String);
+        Return *off;
+      EndIf;
+
+      If %scan(',': p_String: %scan(',': p_String) + 1) > 0;
+        Return *off;
+      EndIf;
+    EndIf;
 
     Return (%check(VLD_CHARS: p_String) = 0);
 
   On-Error;
     Return *off;
   EndMon;
-
 end-proc;
 
 // ----------------------------------------------------------------------------
