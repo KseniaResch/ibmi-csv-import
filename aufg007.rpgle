@@ -47,7 +47,10 @@ DoW not %eof; //bis dateiende
 
   If CSVParser(i_CSVFILE.DATEN: d_CSVResult);
 
-    If d_CSVResult.MaxIdx = 4 and %len(d_CSVResult.Chunk(1)) > 0 and IsVldAmount(d_CSVResult.Chunk(3));
+    If d_CSVResult.MaxIdx = 4 and %len(d_CSVResult.Chunk(1)) > 0 and IsVldAmount(d_CSVResult.Chunk(3)) 
+    and %len(d_CSVResult.Chunk(4)) = 1 
+    and %check('0123456789': d_CSVResult.chunk(4)) = 0;
+    
 
       If not f_Init; // wenn nicht gestartet
         //ClrOutFile(); //lösch alles
