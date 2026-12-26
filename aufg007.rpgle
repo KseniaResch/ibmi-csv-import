@@ -130,7 +130,12 @@ dcl-proc CSVParser;
       p_CSVResult.MaxIdx += 1;
     EndIf;
 
+    If f_insideHK;
+      Return *off;
+    EndIf;
+
     Return *on;
+    
 
   On-Error;
     Return *off;
