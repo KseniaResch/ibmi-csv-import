@@ -50,7 +50,7 @@ DoW not %eof; //bis dateiende
     If d_CSVResult.MaxIdx = 4 and %len(d_CSVResult.Chunk(1)) > 0 and IsVldAmount(d_CSVResult.Chunk(3));
 
       If not f_Init; // wenn nicht gestartet
-        ClrOutFile(); //lösch alles
+        //ClrOutFile(); //lösch alles
         f_Init = *on; //aber nur einmal
       EndIf;
 
